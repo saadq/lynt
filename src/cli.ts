@@ -67,16 +67,16 @@ if (configResults) {
 }
 
 if (cli.flags.exportConfig) {
-    if (options.typescript) {
-        const config = getTSLintConfig(options);
-        fs.writeFileSync("./tslint.json", JSON.stringify(config, null, 2));
-        console.log("tslint.json generated");
-    } else {
-        const config = getESLintConfig(options);
-        fs.writeFileSync("./eslint.json", JSON.stringify(config, null, 2));
-        console.log("eslint.json generated");
-    }
-    process.exit(0);
+  if (options.typescript) {
+    const config = getTSLintConfig(options)
+    fs.writeFileSync('./tslint.json', JSON.stringify(config, null, 2))
+    console.log('tslint.json generated')
+  } else {
+    const config = getESLintConfig(options)
+    fs.writeFileSync('./eslint.json', JSON.stringify(config, null, 2))
+    console.log('eslint.json generated')
+  }
+  process.exit(0)
 }
 
 const lyntResults = lynt(filePaths, options)
