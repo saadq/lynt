@@ -2,13 +2,17 @@
 
 import meow from 'meow'
 import cosmiconfig from 'cosmiconfig'
+import * as fs from 'fs'
 import lynt, { format } from '.'
+import getTSLintConfig from './tslint/config'
+import getESLintConfig from './eslint/config'
 
 const help = `
   Usage
     $ lynt [files] <options>
 
   Options
+    --exportConfig Export tslint or eslint config to use with editors.
     --typescript   Add support for TypeScript.
     --flow         Add support for FlowType.
     --react        Add support for React.
@@ -39,6 +43,7 @@ const help = `
 const cli = meow({
   help,
   flags: {
+    exportConfig: 'boolean',
     typescript: 'boolean',
     flow: 'boolean',
     react: 'boolean',
@@ -59,6 +64,19 @@ const configResults = explorer.searchSync()
 
 if (configResults) {
   Object.assign(options, configResults.config)
+}
+
+if (cli.flags.exportConfig) {
+    if (options.typescript) {
+        const config = getTSLintConfig(options);
+        fs.writeFileSync("./tslint.json", JSON.stringify(config, null, 2));
+        console.log("tslint.json generated");
+    } else {
+        const config = getESLintConfig(options);
+        fs.writeFileSync("./eslint.json", JSON.stringify(config, null, 2));
+        console.log("eslint.json generated");
+    }
+    process.exit(0);
 }
 
 const lyntResults = lynt(filePaths, options)
