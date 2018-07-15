@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 
 import meow from 'meow'
+import chalk from 'chalk'
 import cosmiconfig from 'cosmiconfig'
-import * as fs from 'fs'
+import { writeFileSync } from 'fs'
 import lynt, { format } from '.'
-import getTSLintConfig from './tslint/config'
-import getESLintConfig from './eslint/config'
+import { getTSLintConfig } from './tslint/config'
+import { getESLintConfig, getESLintIgnores } from './eslint/config'
 
 const help = `
   Usage
@@ -69,12 +70,15 @@ if (configResults) {
 if (cli.flags.exportConfig) {
   if (options.typescript) {
     const config = getTSLintConfig(options)
-    fs.writeFileSync('./tslint.json', JSON.stringify(config, null, 2))
-    console.log('tslint.json generated')
+    writeFileSync('./tslint.json', JSON.stringify(config, null, 2))
+    console.log(chalk.bold.green('\n\u2714 tslint.json generated\n'))
   } else {
     const config = getESLintConfig(options)
-    fs.writeFileSync('./eslint.json', JSON.stringify(config, null, 2))
-    console.log('eslint.json generated')
+    const ignore = getESLintIgnores(options.ignore)
+    writeFileSync('./eslintrc.json', JSON.stringify(config, null, 2))
+    writeFileSync('./.eslintignore', JSON.stringify(ignore.join('\n'), null, 2))
+    console.log(chalk.bold.green('\n\u2714 eslintrc.json generated\n'))
+    console.log(chalk.bold.green('\u2714 .eslintignore generated\n'))
   }
   process.exit(0)
 }
