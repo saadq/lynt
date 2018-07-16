@@ -67,7 +67,7 @@ if (configResults) {
   Object.assign(options, configResults.config)
 }
 
-if (cli.flags.exportConfig) {
+if (options.exportConfig) {
   if (options.typescript) {
     const config = getTSLintConfig(options)
     writeFileSync('./tslint.json', JSON.stringify(config, null, 2))
@@ -76,8 +76,8 @@ if (cli.flags.exportConfig) {
     const config = getESLintConfig(options)
     const ignore = getESLintIgnores(options.ignore)
     writeFileSync('./eslintrc.json', JSON.stringify(config, null, 2))
-    writeFileSync('./.eslintignore', JSON.stringify(ignore.join('\n'), null, 2))
-    console.log(chalk.bold.green('\n\u2714 eslintrc.json generated\n'))
+    writeFileSync('./.eslintignore', ignore.join('\n'))
+    console.log(chalk.bold.green('\n\u2714 eslintrc.json generated'))
     console.log(chalk.bold.green('\u2714 .eslintignore generated\n'))
   }
   process.exit(0)
