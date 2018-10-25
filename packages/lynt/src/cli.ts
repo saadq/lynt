@@ -67,6 +67,10 @@ if (configResults) {
   Object.assign(options, configResults.config)
 }
 
+if (options.typescript && !options.project && filePaths.length === 0) {
+  options.project = '.'
+}
+
 if (options.exportConfig) {
   if (options.typescript) {
     const config = getTSLintConfig(options)

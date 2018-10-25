@@ -17,10 +17,6 @@ import { Options, Results } from '../common/types'
  * @return A `results` object with an errorCount and output.
  */
 function tslint(paths: Array<string>, options: Options): Results {
-  if (!options.project && paths.length === 0) {
-    options.project = '.'
-  }
-
   const configData = getTSLintConfig(options)
   const configPath = join(__dirname, 'tslint.json')
   writeFileSync(configPath, JSON.stringify(configData, null, 2))
