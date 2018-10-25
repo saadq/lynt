@@ -67,12 +67,12 @@ if (configResults) {
   Object.assign(options, configResults.config)
 }
 
-if (options.typescript && !options.project && filePaths.length === 0) {
-  options.project = '.'
-}
-
 if (options.exportConfig) {
   if (options.typescript) {
+    if (!options.project && filePaths.length === 0) {
+      options.project = '.'
+    }
+
     const config = getTSLintConfig(options)
     writeFileSync('./tslint.json', JSON.stringify(config, null, 2))
     console.log(chalk.bold.green('\n\u2714 tslint.json generated\n'))
