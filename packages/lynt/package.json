@@ -26,14 +26,6 @@
     "test": "tsc --noEmit && jest --runInBand --bail"
   },
   "dependencies": {
-    "@types/cosmiconfig": "^5.0.3",
-    "@types/eslint": "^4.16.3",
-    "@types/execa": "^0.9.0",
-    "@types/meow": "^4.0.1",
-    "@types/node": "^9.6.23",
-    "@types/strip-ansi": "^3.0.0",
-    "@types/text-table": "^0.2.0",
-    "babel-eslint": "^8.2.6",
     "chalk": "^2.4.1",
     "cosmiconfig": "^5.0.5",
     "eslint": "^5.1.0",
@@ -56,7 +48,15 @@
     "tslint-react": "^3.6.0"
   },
   "devDependencies": {
+    "@types/cosmiconfig": "^5.0.3",
+    "@types/eslint": "^4.16.3",
+    "@types/execa": "^0.9.0",
     "@types/jest": "^22.2.3",
+    "@types/meow": "^4.0.1",
+    "@types/node": "^9.6.23",
+    "@types/strip-ansi": "^3.0.0",
+    "@types/text-table": "^0.2.0",
+    "babel-eslint": "^8.2.6",
     "jest": "^22.4.4",
     "prettier": "^1.13.7",
     "ts-jest": "^22.4.6",
