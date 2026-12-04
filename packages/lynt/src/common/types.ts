@@ -32,6 +32,9 @@ interface Options {
 
   /** Specify your own desired rules to be merged with lynt's config (style rules are still not permissible) */
   rules?: Record<string, any>
+
+  /** Specify additional ESLint or TSLint plugins. */
+  plugins?: string | Array<string>
 }
 
 /** The converted version of the lint results received from ESLint/TSLint. */

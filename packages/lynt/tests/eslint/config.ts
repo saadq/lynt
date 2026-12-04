@@ -143,6 +143,14 @@ describe('getESLintConfig()', () => {
     const config = getESLintConfig({ react: true, flow: true })
     expect(config).toEqual({ extends: ['lynt', 'lynt-react', 'lynt-flow'] })
   })
+
+  it('can add custom plugins to the config', () => {
+    const config = getESLintConfig({ plugins: ['react', 'flowtype'] })
+    expect(config).toEqual({
+      extends: ['lynt'],
+      plugins: ['react', 'flowtype']
+    })
+  })
 })
 
 describe('getESLintIgnores()', () => {

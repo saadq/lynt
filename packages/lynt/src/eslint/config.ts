@@ -56,6 +56,10 @@ function getESLintConfig(options: Options): Config {
     config.extends.push('lynt-flow')
   }
 
+  if (options.plugins) {
+    config.plugins = (config.plugins || []).concat(options.plugins)
+  }
+
   return config
 }
 

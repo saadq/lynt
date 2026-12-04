@@ -93,6 +93,27 @@ describe('lynt', () => {
       const results = lynt([filesToLint], options)
       expect(results.length).toBe(0)
     })
+
+    it('can lint files with additional plugins and rules', () => {
+      const filesToLint = join(
+        __dirname,
+        'eslint',
+        'files-to-lint',
+        'react-require-render-return.js'
+      )
+      const options = {
+        plugins: 'react',
+        rules: {
+          'react/require-render-return': 'on'
+        }
+      }
+      const results = lynt([filesToLint], options)
+      expect(results.length).toBe(1)
+      expect(results[0].errorCount).toBe(1)
+      expect(
+        errResultsHaveRuleName(results, 'react/require-render-return')
+      ).toBe(true)
+    })
   })
 
   describe('tslint', () => {
@@ -164,6 +185,26 @@ describe('lynt', () => {
       expect(
         errResultsHaveRuleName(results, 'react-anchor-blank-noopener')
       ).toBe(true)
+    })
+
+    it('can lint files with additional plugins and rules', () => {
+      const fileToLint = join(
+        __dirname,
+        'tslint',
+        'files-to-lint',
+        'jsx-no-string-ref.tsx'
+      )
+      const options = {
+        typescript: true,
+        plugins: 'tslint-react',
+        rules: {
+          'jsx-no-string-ref': 'on'
+        }
+      }
+      const results = lynt([fileToLint], options)
+      expect(results.length).toBe(1)
+      expect(results[0].errorCount).toBe(1)
+      expect(errResultsHaveRuleName(results, 'jsx-no-string-ref')).toBe(true)
     })
   })
 })

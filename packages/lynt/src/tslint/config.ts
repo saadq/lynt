@@ -33,6 +33,10 @@ function getTSLintConfig(options: Options) {
     config.rules = normalizeRules(options.rules)
   }
 
+  if (options.plugins) {
+    config.extends = config.extends.concat(options.plugins)
+  }
+
   return config
 }
 

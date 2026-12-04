@@ -131,6 +131,20 @@ describe('getTSLintConfig()', () => {
       }
     })
   })
+
+  it('can add custom plugins to the config', () => {
+    const options = {
+      typescript: true,
+      plugins: ['tslint-react']
+    }
+    const config = getTSLintConfig(options)
+    expect(config).toEqual({
+      extends: ['tslint-config-lynt', 'tslint-react'],
+      linterOptions: {
+        exclude: defaultIgnores
+      }
+    })
+  })
 })
 
 describe('getTSLintIgnores()', () => {

@@ -24,6 +24,7 @@ const help = `
     --env          Add support for a given environment.
     --json         Get lint results in JSON format instead of default "stylish" format.
     --project      Specify your project's main directory if it isn't in the root (only use with --typescript).
+    --plugin       Add support for additional ESLint or TSLint plugins.
 
   JavaScript Examples
     $ lynt
@@ -55,7 +56,11 @@ const cli = meow({
     global: 'string',
     env: 'string',
     json: 'boolean',
-    project: 'string'
+    project: 'string',
+    plugins: {
+      type: 'string',
+      alias: 'plugin'
+    }
   }
 })
 
